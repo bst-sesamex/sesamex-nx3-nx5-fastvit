@@ -1,0 +1,28 @@
+# BSTNNX 8.3.1 compile config for model/c1200/fastvit_t8-c1200/
+# Run from conversion/:  bstnnx_run --config configs/c1200/fastvit_t8-c1200/classify.yaml
+model_path: ./assets/fastvit_t8/fastvit_t8_npu.onnx
+model_name: fastvit_t8
+result_dir: ./work/model/FASTVIT_QAT_C1200/output/fastvit_t8
+device_engine: C1200
+license_free: true
+logging_level: INFO
+Quant:
+  inputs:
+  - name: images
+    data_reader_method: image_folder_data_reader
+    input_data_set_path: ./work/model/FASTVIT_QAT/calib256
+    image_process_config:
+      source_image_format: BGR
+      target_image_format: RGB
+      mean: [0.0, 0.0, 0.0]
+      scale: [0.00390625, 0.00390625, 0.00390625]
+  size_limit: 5
+  accuracy_level: 2
+  calibration_method: percentile_0.999
+  quantization_method: weight_perchannel
+Backend:
+  net_batch_size: 1
+  partition:
+    partition_method: partition_greedy
+  emulation:
+    profiling_mode: 2

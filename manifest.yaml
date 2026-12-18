@@ -1,0 +1,538 @@
+# Model index of this branch: task -> model -> chip -> package directories, with per-file SHA256.
+# Used by tools/zoo.py (list / verify / smoke / bench / chain).
+schema_version: 1
+repo: sesamex-nx3-nx5-fastvit
+platform_group: nx3-nx5
+branch: bstnnx-8.3.1
+bstnnx:
+  version: 8.3.1
+  comp_version: 8.3.1-de1720ad
+runtime:
+  a1000:
+    libbsnnrt: 0.13.0
+    bstnpu: 0.1.5
+    pybsnn: 0.2.0+0.13.0
+    os: 2.1.0_20261117-001338_371859
+  c1200:
+    libbsnnrt: 0.13.0
+    bstnpu: 0.2.3
+    pybsnn: 0.2.0+0.13.0
+    os: V2.1.1_20261210-224245_391612
+license:
+  code: MIT
+  third_party:
+  - component: Model code and weights
+    source: apple/ml-fastvit
+    url: https://github.com/apple/ml-fastvit
+    license: Apple custom license (see upstream LICENSE)
+  - component: Weights distribution
+    source: timm `fastvit_*.apple_in1k`
+    url: https://github.com/huggingface/pytorch-image-models
+    license: Apple custom license (see upstream LICENSE)
+  - component: Training data
+    source: ImageNet-1k (non-commercial research use)
+    url: https://image-net.org/download
+    license: Non-commercial research
+conversion_inputs:
+  included:
+  - path: conversion/assets/fastvit_ma36/fastvit_ma36_npu.onnx
+    size: 176110072
+    sha256: 42868e4018d26e491bbc333267be6df7c0e73125cf3fd213a21e294430f47b96
+  - path: conversion/assets/fastvit_s12/fastvit_s12_npu.onnx
+    size: 37763530
+    sha256: eaad9f81f04dd98fcfc43c33b51e24902668e30bd0d5e8e8285d57f8b4dc4a72
+  - path: conversion/assets/fastvit_sa12/fastvit_sa12_npu.onnx
+    size: 46249632
+    sha256: 795561bc577fe9f640b7c1bed1ebe1a05682f1bb11068ae49d5c3f6d2f1d5533
+  - path: conversion/assets/fastvit_sa24/fastvit_sa24_npu.onnx
+    size: 86126016
+    sha256: e92f7478cec68fb58f58f65aa82f595ad182f8e6092e1fd38f392c2475bb3542
+  - path: conversion/assets/fastvit_sa36/fastvit_sa36_npu.onnx
+    size: 126002584
+    sha256: 7ed30b7080f178ea152a5db989263c5fb8ad4d0ae929fea6cb6125b41b5b74fa
+  - path: conversion/assets/fastvit_t12/fastvit_t12_npu.onnx
+    size: 30084042
+    sha256: 1123117b1a89b94e33621ed838cd6fe7ca5fa957443cd7082fe43d489c2ac6e4
+  - path: conversion/assets/fastvit_t8/fastvit_t8_npu.onnx
+    size: 16029804
+    sha256: 81756721c78baf4f9ad9ef6e30ca2b118172f747a5207202361e8829c4b313ed
+  not_included: []
+tasks:
+  classify:
+  - fastvit_ma36
+  - fastvit_s12
+  - fastvit_sa12
+  - fastvit_sa24
+  - fastvit_sa36
+  - fastvit_t12
+  - fastvit_t8
+models:
+  fastvit_ma36:
+    task: classify
+    chips:
+      a1000:
+        parts:
+        - package: fastvit_ma36-a1000
+          stage: null
+          path: model/a1000/fastvit_ma36-a1000
+          config: conversion/configs/a1000/fastvit_ma36-a1000/classify.yaml
+          benchmark: benchmarks/a1000/fastvit_ma36-a1000/classify.md
+          model_uid: 3282855941
+          inputs:
+          - name: images
+            shape:
+            - 1
+            - 3
+            - 256
+            - 256
+            dtype: UINT8
+            ctype: RGB888P
+            dorder: WHD
+            pitch:
+            - 256
+            - 256
+            - 3
+            - 1
+          n_outputs: 1
+          size: 58370224
+          files:
+            fastvit_ma36.ModelGraph.bin: 759f7829c0861daf04b191cc24f6b831d66e9ef9720cade1cdc301c4bf3ab494
+            fastvit_ma36.ModelGraph.bin.txt: fd9764d023d0bedf654a8bb777edc6299ed6413ce1b5a5578ce3f064c91f963b
+            fastvit_ma36.meta: 3ca7ede3011fa9bacf4613a2bde65214eda738de77b9cc5ff017a57b01de8f8d
+            fastvit_ma36.sdag.bin: 11c81f17bc5220d764fb8040a49b42a5e8d265c4d0bbfa77ab640102d8880cce
+            weights.bin: 2398e6b7502b98dc8558a37d855c67e850944d3e0d2cf8ebc0422c2fc1c0a513
+          board_status: supported
+      c1200:
+        parts:
+        - package: fastvit_ma36-c1200
+          stage: null
+          path: model/c1200/fastvit_ma36-c1200
+          config: conversion/configs/c1200/fastvit_ma36-c1200/classify.yaml
+          benchmark: benchmarks/c1200/fastvit_ma36-c1200/classify.md
+          model_uid: 2724820306
+          inputs:
+          - name: images
+            shape:
+            - 1
+            - 3
+            - 256
+            - 256
+            dtype: UINT8
+            ctype: RGB888P
+            dorder: WHD
+            pitch:
+            - 256
+            - 256
+            - 3
+            - 1
+          n_outputs: 1
+          size: 60475822
+          files:
+            fastvit_ma36.ModelGraph.bin: 759f7829c0861daf04b191cc24f6b831d66e9ef9720cade1cdc301c4bf3ab494
+            fastvit_ma36.ModelGraph.bin.txt: fd9764d023d0bedf654a8bb777edc6299ed6413ce1b5a5578ce3f064c91f963b
+            fastvit_ma36.meta: 41a9dd682579f30bd76f40394074f5df3d6cc912565499917897b3952f47043f
+            fastvit_ma36.sdag.bin: fcd2fd28f0b71ce53e031c4389e3d73e4f7975d9b4df18641af108181f0e8c13
+            weights.bin: 1a5ef1947c4190174e0ae93e2e26d005a0c6bf477f71f435f6c279bac2ebf0c6
+          board_status: supported
+  fastvit_s12:
+    task: classify
+    chips:
+      a1000:
+        parts:
+        - package: fastvit_s12-a1000
+          stage: null
+          path: model/a1000/fastvit_s12-a1000
+          config: conversion/configs/a1000/fastvit_s12-a1000/classify.yaml
+          benchmark: benchmarks/a1000/fastvit_s12-a1000/classify.md
+          model_uid: 668725746
+          inputs:
+          - name: images
+            shape:
+            - 1
+            - 3
+            - 256
+            - 256
+            dtype: UINT8
+            ctype: RGB888P
+            dorder: WHD
+            pitch:
+            - 256
+            - 256
+            - 3
+            - 1
+          n_outputs: 1
+          size: 15810193
+          files:
+            fastvit_s12.ModelGraph.bin: 286a78880ed51b6a095160a945b690cdd11fe50e6e192fff0456a11ebe28b557
+            fastvit_s12.ModelGraph.bin.txt: bb51944a59f647171e83412f0b1634ecb41d4cd1666f673ce747f3e7807d6896
+            fastvit_s12.meta: 66b35e0c380e62959bb65866c25b26938a05a203f76d986e9b2456e2d24d5d84
+            fastvit_s12.sdag.bin: f6c07f07f17a435e0c214afbd1f1d1c89675aecb28a9c87394d401ce1fe5ea7d
+            weights.bin: 71a1f2241c0f9b0eb72fe1ca0f7a72f4f076acdb0af792ce714263d3d9954667
+          board_status: supported
+      c1200:
+        parts:
+        - package: fastvit_s12-c1200
+          stage: null
+          path: model/c1200/fastvit_s12-c1200
+          config: conversion/configs/c1200/fastvit_s12-c1200/classify.yaml
+          benchmark: benchmarks/c1200/fastvit_s12-c1200/classify.md
+          model_uid: 4091097194
+          inputs:
+          - name: images
+            shape:
+            - 1
+            - 3
+            - 256
+            - 256
+            dtype: UINT8
+            ctype: RGB888P
+            dorder: WHD
+            pitch:
+            - 256
+            - 256
+            - 3
+            - 1
+          n_outputs: 1
+          size: 17911184
+          files:
+            fastvit_s12.ModelGraph.bin: 286a78880ed51b6a095160a945b690cdd11fe50e6e192fff0456a11ebe28b557
+            fastvit_s12.ModelGraph.bin.txt: bb51944a59f647171e83412f0b1634ecb41d4cd1666f673ce747f3e7807d6896
+            fastvit_s12.meta: 6224f46d9a400c2a7640a0f78c456a1344b20fa1235e015b0c04989e9608eb13
+            fastvit_s12.sdag.bin: 705529b0f1d73ef164baf360582213c899aeee94c8fd78e3c6866ddc3e6b6455
+            weights.bin: 46368c401a07dadbe1b6ec389b759c3acfbfeb457ba9a851c5d89031bd3514cc
+          board_status: supported
+  fastvit_sa12:
+    task: classify
+    chips:
+      a1000:
+        parts:
+        - package: fastvit_sa12-a1000
+          stage: null
+          path: model/a1000/fastvit_sa12-a1000
+          config: conversion/configs/a1000/fastvit_sa12-a1000/classify.yaml
+          benchmark: benchmarks/a1000/fastvit_sa12-a1000/classify.md
+          model_uid: 2075377462
+          inputs:
+          - name: images
+            shape:
+            - 1
+            - 3
+            - 256
+            - 256
+            dtype: UINT8
+            ctype: RGB888P
+            dorder: WHD
+            pitch:
+            - 256
+            - 256
+            - 3
+            - 1
+          n_outputs: 1
+          size: 18385156
+          files:
+            fastvit_sa12.ModelGraph.bin: 95717ca683db3f54271b297274910e84502d5cbc70a1773a16a678f6ef004446
+            fastvit_sa12.ModelGraph.bin.txt: 5413461649b10fe69eb35fa360eca7f99de328790140109d43a36197461af7fb
+            fastvit_sa12.meta: 20ef16e3b00e5c24796dad3fd0137dc3747bf1d2e783122d9031d169b129c0df
+            fastvit_sa12.sdag.bin: 6b37ce4ae617b201f30d3b582582d12651fb0de2233507a1cd5c8b405abd1719
+            weights.bin: 5acacfed2576608c208bace8fb2cfdc41c6b12629e26ecd6203a679a76682e01
+          board_status: supported
+      c1200:
+        parts:
+        - package: fastvit_sa12-c1200
+          stage: null
+          path: model/c1200/fastvit_sa12-c1200
+          config: conversion/configs/c1200/fastvit_sa12-c1200/classify.yaml
+          benchmark: benchmarks/c1200/fastvit_sa12-c1200/classify.md
+          model_uid: 1442288420
+          inputs:
+          - name: images
+            shape:
+            - 1
+            - 3
+            - 256
+            - 256
+            dtype: UINT8
+            ctype: RGB888P
+            dorder: WHD
+            pitch:
+            - 256
+            - 256
+            - 3
+            - 1
+          n_outputs: 1
+          size: 20486146
+          files:
+            fastvit_sa12.ModelGraph.bin: 95717ca683db3f54271b297274910e84502d5cbc70a1773a16a678f6ef004446
+            fastvit_sa12.ModelGraph.bin.txt: 5413461649b10fe69eb35fa360eca7f99de328790140109d43a36197461af7fb
+            fastvit_sa12.meta: 49329e200428bc752e549194016e19a25aba04eec0b79eb541f1ad03bc90000d
+            fastvit_sa12.sdag.bin: ed40ebb9b157ec380607443e41dbe8d66a412c6bb752ec1eb16bad7071325690
+            weights.bin: eb134f62df78c7fbea4af0bff7fb76a1b798fbdbadbfc84cb6330eb17e8a28c1
+          board_status: supported
+  fastvit_sa24:
+    task: classify
+    chips:
+      a1000:
+        parts:
+        - package: fastvit_sa24-a1000
+          stage: null
+          path: model/a1000/fastvit_sa24-a1000
+          config: conversion/configs/a1000/fastvit_sa24-a1000/classify.yaml
+          benchmark: benchmarks/a1000/fastvit_sa24-a1000/classify.md
+          model_uid: 2889698376
+          inputs:
+          - name: images
+            shape:
+            - 1
+            - 3
+            - 256
+            - 256
+            dtype: UINT8
+            ctype: RGB888P
+            dorder: WHD
+            pitch:
+            - 256
+            - 256
+            - 3
+            - 1
+          n_outputs: 1
+          size: 31136213
+          files:
+            fastvit_sa24.ModelGraph.bin: 468a30f05dbe25135deac082f4e8d6b6b01b286819ad5b335734a3e791dfa5e8
+            fastvit_sa24.ModelGraph.bin.txt: 36a512e6a38d34d1f8938a03fbdb75495e14a2363e65f44f7b6c0efcf7f29810
+            fastvit_sa24.meta: ed9f458bb3b3ade6f04ffb2e5da846711ba323b286224de8f56602dfdeef7473
+            fastvit_sa24.sdag.bin: f78080b6bf492da0cf5a937faa46c28a4d52f57deb319622465a236c744c2b3e
+            weights.bin: 2e504477f15ff5df8eaceb81835f1b2dbb51fe25880ae5cd05fdee61bc980fef
+          board_status: supported
+      c1200:
+        parts:
+        - package: fastvit_sa24-c1200
+          stage: null
+          path: model/c1200/fastvit_sa24-c1200
+          config: conversion/configs/c1200/fastvit_sa24-c1200/classify.yaml
+          benchmark: benchmarks/c1200/fastvit_sa24-c1200/classify.md
+          model_uid: 226142210
+          inputs:
+          - name: images
+            shape:
+            - 1
+            - 3
+            - 256
+            - 256
+            dtype: UINT8
+            ctype: RGB888P
+            dorder: WHD
+            pitch:
+            - 256
+            - 256
+            - 3
+            - 1
+          n_outputs: 1
+          size: 33239506
+          files:
+            fastvit_sa24.ModelGraph.bin: 468a30f05dbe25135deac082f4e8d6b6b01b286819ad5b335734a3e791dfa5e8
+            fastvit_sa24.ModelGraph.bin.txt: 36a512e6a38d34d1f8938a03fbdb75495e14a2363e65f44f7b6c0efcf7f29810
+            fastvit_sa24.meta: 33c8b38aa76a8f4cc567b5c9dcbe3aa1cf73221a9a2c1dc2a9565f85d0a8828a
+            fastvit_sa24.sdag.bin: 6f3c4750727169baf45534c45581c9f46b4524498f6e168eb3ae82feaae2938d
+            weights.bin: cd213bd086c4257f9eb75853ff92a32163c7ded26fa9e8c489a88f4fcf5ac617
+          board_status: supported
+  fastvit_sa36:
+    task: classify
+    chips:
+      a1000:
+        parts:
+        - package: fastvit_sa36-a1000
+          stage: null
+          path: model/a1000/fastvit_sa36-a1000
+          config: conversion/configs/a1000/fastvit_sa36-a1000/classify.yaml
+          benchmark: benchmarks/a1000/fastvit_sa36-a1000/classify.md
+          model_uid: 3577459115
+          inputs:
+          - name: images
+            shape:
+            - 1
+            - 3
+            - 256
+            - 256
+            dtype: UINT8
+            ctype: RGB888P
+            dorder: WHD
+            pitch:
+            - 256
+            - 256
+            - 3
+            - 1
+          n_outputs: 1
+          size: 43887408
+          files:
+            fastvit_sa36.ModelGraph.bin: 759f7829c0861daf04b191cc24f6b831d66e9ef9720cade1cdc301c4bf3ab494
+            fastvit_sa36.ModelGraph.bin.txt: fd9764d023d0bedf654a8bb777edc6299ed6413ce1b5a5578ce3f064c91f963b
+            fastvit_sa36.meta: 03bda9f229cdf12383ec29deb5552ffea2384920ba286451e0d92a1f33cd9b5a
+            fastvit_sa36.sdag.bin: 22a4c3b7d5543c239151c8e4b6585d5c9e8b85304580860064a361d59c9c4255
+            weights.bin: 3daecd6c5e5ffd0585267142adec14191fd8a584f579fd568a2ffd6465fbb3c3
+          board_status: supported
+      c1200:
+        parts:
+        - package: fastvit_sa36-c1200
+          stage: null
+          path: model/c1200/fastvit_sa36-c1200
+          config: conversion/configs/c1200/fastvit_sa36-c1200/classify.yaml
+          benchmark: benchmarks/c1200/fastvit_sa36-c1200/classify.md
+          model_uid: 3241630667
+          inputs:
+          - name: images
+            shape:
+            - 1
+            - 3
+            - 256
+            - 256
+            dtype: UINT8
+            ctype: RGB888P
+            dorder: WHD
+            pitch:
+            - 256
+            - 256
+            - 3
+            - 1
+          n_outputs: 1
+          size: 45993006
+          files:
+            fastvit_sa36.ModelGraph.bin: 759f7829c0861daf04b191cc24f6b831d66e9ef9720cade1cdc301c4bf3ab494
+            fastvit_sa36.ModelGraph.bin.txt: fd9764d023d0bedf654a8bb777edc6299ed6413ce1b5a5578ce3f064c91f963b
+            fastvit_sa36.meta: 795e2d916d2ce4a6d1921a6f2f5b40546bb19eb81075bf4a6843c7baf7d2f5b4
+            fastvit_sa36.sdag.bin: e9349918e1ab36e95ab9325ab51cec2f52aebe30875c5ae2f9ea4511d3f22207
+            weights.bin: 92e5b3e8fb4800e687a35465719cfc70302710d0f2f52b1719c7c52ac7b812c5
+          board_status: supported
+  fastvit_t12:
+    task: classify
+    chips:
+      a1000:
+        parts:
+        - package: fastvit_t12-a1000
+          stage: null
+          path: model/a1000/fastvit_t12-a1000
+          config: conversion/configs/a1000/fastvit_t12-a1000/classify.yaml
+          benchmark: benchmarks/a1000/fastvit_t12-a1000/classify.md
+          model_uid: 3494092060
+          inputs:
+          - name: images
+            shape:
+            - 1
+            - 3
+            - 256
+            - 256
+            dtype: UINT8
+            ctype: RGB888P
+            dorder: WHD
+            pitch:
+            - 256
+            - 256
+            - 3
+            - 1
+          n_outputs: 1
+          size: 13869715
+          files:
+            fastvit_t12.ModelGraph.bin: 286a78880ed51b6a095160a945b690cdd11fe50e6e192fff0456a11ebe28b557
+            fastvit_t12.ModelGraph.bin.txt: bb51944a59f647171e83412f0b1634ecb41d4cd1666f673ce747f3e7807d6896
+            fastvit_t12.meta: 8cf12671c944437e133a485fd6f973ee264624fcfc2fbc7b7c9dfad57336af65
+            fastvit_t12.sdag.bin: c61a59a6151a16b0d4c0e2b045202605ed090510cd62c170a54b03d9ebdcc5d6
+            weights.bin: c4fcaa70191d4b071fcf2b12ab7ead4036fff82cefbedbc7aefeb4b79b133fb1
+          board_status: supported
+      c1200:
+        parts:
+        - package: fastvit_t12-c1200
+          stage: null
+          path: model/c1200/fastvit_t12-c1200
+          config: conversion/configs/c1200/fastvit_t12-c1200/classify.yaml
+          benchmark: benchmarks/c1200/fastvit_t12-c1200/classify.md
+          model_uid: 112865839
+          inputs:
+          - name: images
+            shape:
+            - 1
+            - 3
+            - 256
+            - 256
+            dtype: UINT8
+            ctype: RGB888P
+            dorder: WHD
+            pitch:
+            - 256
+            - 256
+            - 3
+            - 1
+          n_outputs: 1
+          size: 15970704
+          files:
+            fastvit_t12.ModelGraph.bin: 286a78880ed51b6a095160a945b690cdd11fe50e6e192fff0456a11ebe28b557
+            fastvit_t12.ModelGraph.bin.txt: bb51944a59f647171e83412f0b1634ecb41d4cd1666f673ce747f3e7807d6896
+            fastvit_t12.meta: c9a6dc3edab64d9b8970b9468802e314c2a31c3b0cc76b98af68c76c47019d5e
+            fastvit_t12.sdag.bin: ef00943e78a71572bcd9fc7ebec9aa89a9ff8a44a87304ab6b650d01f2b44adf
+            weights.bin: a9bf5199b823b14300819a734dc916295bb26a6bcf42ff96e9a070b59180b046
+          board_status: supported
+  fastvit_t8:
+    task: classify
+    chips:
+      a1000:
+        parts:
+        - package: fastvit_t8-a1000
+          stage: null
+          path: model/a1000/fastvit_t8-a1000
+          config: conversion/configs/a1000/fastvit_t8-a1000/classify.yaml
+          benchmark: benchmarks/a1000/fastvit_t8-a1000/classify.md
+          model_uid: 3073629185
+          inputs:
+          - name: images
+            shape:
+            - 1
+            - 3
+            - 256
+            - 256
+            dtype: UINT8
+            ctype: RGB888P
+            dorder: WHD
+            pitch:
+            - 256
+            - 256
+            - 3
+            - 1
+          n_outputs: 1
+          size: 8937529
+          files:
+            fastvit_t8.ModelGraph.bin: 8510401a08e15e8e46f296b8b754bfd1127a65ecc49ef7a81b0d93571dfcc36e
+            fastvit_t8.ModelGraph.bin.txt: 10d6da06730b24360d1d93fe38f1f4833f9fc303ca50cf6fd8ab870e7b52ed92
+            fastvit_t8.meta: dfa5ca6ff6293c2758ebb72be11b756ea1d3b1f99682b146bbe0b785d7f798cc
+            fastvit_t8.sdag.bin: 1cbfd4628407b6090f7d231e7c3b59ecb6f259f93492cb0ebd8ca4ac08873da1
+            weights.bin: 4bb6a09244493a102517946de3fc02ee64ddf182e09f677dab86b1e1609ad4f7
+          board_status: supported
+      c1200:
+        parts:
+        - package: fastvit_t8-c1200
+          stage: null
+          path: model/c1200/fastvit_t8-c1200
+          config: conversion/configs/c1200/fastvit_t8-c1200/classify.yaml
+          benchmark: benchmarks/c1200/fastvit_t8-c1200/classify.md
+          model_uid: 1272532819
+          inputs:
+          - name: images
+            shape:
+            - 1
+            - 3
+            - 256
+            - 256
+            dtype: UINT8
+            ctype: RGB888P
+            dorder: WHD
+            pitch:
+            - 256
+            - 256
+            - 3
+            - 1
+          n_outputs: 1
+          size: 11038136
+          files:
+            fastvit_t8.ModelGraph.bin: 8510401a08e15e8e46f296b8b754bfd1127a65ecc49ef7a81b0d93571dfcc36e
+            fastvit_t8.ModelGraph.bin.txt: 10d6da06730b24360d1d93fe38f1f4833f9fc303ca50cf6fd8ab870e7b52ed92
+            fastvit_t8.meta: 39e90dddc87dcc3ae6f4c001e7db3814de5c0a50ccbf8a3197027c30f5353ea1
+            fastvit_t8.sdag.bin: b438bcbdf0bbd78fb3bec105510e6864826fdb46f560ae928e3fb79799b7d9b0
+            weights.bin: 135ad68227700b1c68e09ce369f37568d641ec27e16cc3ca90cb3a797b3bcfa0
+          board_status: supported

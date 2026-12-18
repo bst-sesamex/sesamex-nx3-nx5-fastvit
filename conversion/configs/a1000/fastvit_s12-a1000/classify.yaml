@@ -1,0 +1,51 @@
+# BSTNNX 8.3.1 compile config for model/a1000/fastvit_s12-a1000/
+# Run from conversion/:  bstnnx_run --config configs/a1000/fastvit_s12-a1000/classify.yaml
+resume: false
+model_name: fastvit_s12
+model_path: ./assets/fastvit_s12/fastvit_s12_npu.onnx
+result_dir: ./work/model/FASTVIT_QAT_A1000/output_fast/fastvit_s12
+device_engine: A1000B0
+license_free: true
+logging_level: INFO
+inputs:
+- name: images
+  data_reader_method: image_folder_data_reader
+  input_data_set_path: ./work/model/FASTVIT_QAT/calib256
+  non_image_input: false
+  image_process_config:
+    source_image_format: BGR
+    target_image_format: RGB
+    mean: [0.0, 0.0, 0.0]
+    scale: [0.00390625, 0.00390625, 0.00390625]
+size_limit: 5
+accuracy_level: 2
+calibration_method: percentile_0.999
+quantization_method: weight_perchannel
+DSP_int16_priority: true
+EDP_int16_priority: true
+GEMM_int16_priority: true
+enable_dsp_custom: false
+net_batch_size: 1
+partition_method: partition_greedy
+save_output_level: 0
+user_auto_test: false
+stage:
+- priority: 100
+  stage_name: pre_processing_stage
+- priority: 200
+  stage_name: graph_optimization_stage
+- priority: 250
+  stage_name: model_solidation_stage
+- priority: 300
+  stage_name: quantization_stage
+- priority: 400
+  stage_name: graph_partition_stage
+- priority: 500
+  stage_name: section_binding_stage
+  memory_auto_management: true
+- priority: 600
+  stage_name: code_generation_stage
+- priority: 700
+  stage_name: code_compilation_stage
+- priority: 1500
+  stage_name: userland_stage
