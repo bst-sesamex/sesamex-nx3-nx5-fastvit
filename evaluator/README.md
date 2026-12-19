@@ -6,7 +6,7 @@ This document describes how the performance and accuracy figures of this reposit
 
 ## Prerequisites
 
-- Board: NX-3 (A1000) or NX-5 (C1200) with libbsnnrt 0.13.0 and PyBSNN.
+- Board: NX-3000-D08-M or NX-5000-D16-M with libbsnnrt 0.13.0 and PyBSNN.
 - Model packages under `model/<chip>/` checked with `sh tools/verify.sh --chip <chip>`.
 
 ## NPU inference benchmark
@@ -15,14 +15,14 @@ This document describes how the performance and accuracy figures of this reposit
 
 | Board | System | Kernel | bstnpu driver |
 |---|---|---|---|
-| Kalos (A1000) | 2.1.0_20261117-001338_371859 | 5.10.59+2.0.0-rt52 | 0.1.5 |
-| Aura (C1200) | V2.1.1_20261210-224245_391612 | 6.1.64-rt17 | 0.2.3 |
+| NX-3000-D08-M | 2.1.0_20261117-001338_371859 | 5.10.59+2.0.0-rt52 | 0.1.5 |
+| NX-5000-D16-M | V2.1.1_20261210-224245_391612 | 6.1.64-rt17 | 0.2.3 |
 
 Each package runs with random inputs and batch size 1. After one warm-up, a monotonic clock on the board measures only `bsnn_run` and `bsnn_wait`. Input copies, explicit memory synchronization and CPU pre- and post-processing are excluded. Each of three rounds averages N calls. The reported latency is the median of the three round means. Equivalent FPS is 1000 divided by latency in milliseconds.
 
 An independent two-call probe sets N to 50 below 15 ms, 20 from 15 to under 80 ms, 8 from 80 to under 300 ms, or 3 at 300 ms and above. Single-package rates use unrounded latency. Split estimates add the reported millisecond values. A separate stability test runs for at least five seconds and counts calls by completion status. Numbered links lead to the reports. Timing does not verify accuracy.
 
-| Model | Packages | NX-3 A1000 (ms / equivalent FPS) | NX-5 C1200 (ms / equivalent FPS) |
+| Model | Packages | NX-3000-D08-M (ms / FPS) | NX-5000-D16-M (ms / FPS) |
 |---|---:|---:|---:|
 | `fastvit_ma36` | 1 | 30.054 / 33.27 ([1](../benchmarks/a1000/fastvit_ma36-a1000/classify.md)) | 18.885 / 52.95 ([1](../benchmarks/c1200/fastvit_ma36-c1200/classify.md)) |
 | `fastvit_s12` | 1 | 10.379 / 96.35 ([1](../benchmarks/a1000/fastvit_s12-a1000/classify.md)) | 5.436 / 183.95 ([1](../benchmarks/c1200/fastvit_s12-c1200/classify.md)) |
@@ -37,7 +37,7 @@ An independent two-call probe sets N to 50 below 15 ms, 20 from 15 to under 80 m
 Install g++ with C++17 support and the libbsnnrt and libbsrpc development files on the board. Start Bash at the repository root and select the target platform.
 
 ```bash
-CHIP=c1200  # Aura: c1200, Kalos: a1000
+CHIP=c1200  # NX-5000-D16-M: c1200, NX-3000-D08-M: a1000
 sh tools/bench/build.sh
 sh tools/verify.sh --chip "$CHIP" fastvit_ma36
 sh tools/benchmark.sh fastvit_ma36 --chip "$CHIP"

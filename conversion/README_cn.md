@@ -30,22 +30,22 @@ bstnnx_run --config configs/c1200/fastvit_ma36-c1200/classify.yaml
 
 ## 编译配置
 
-| 芯片 | 包目录 | 配置 | 浮点模型（`model_path`） | 随附 | 校准输入 |
+| 平台 | 包目录 | 配置 | 浮点模型（`model_path`） | 随附 | 校准输入 |
 |-|-|-|-|-|-|
-| A1000 | `fastvit_ma36-a1000` | [configs/a1000/fastvit_ma36-a1000/classify.yaml](configs/a1000/fastvit_ma36-a1000/classify.yaml) | `./assets/fastvit_ma36/fastvit_ma36_npu.onnx` | 是 | 图像 `./work/model/FASTVIT_QAT/calib256` |
-| C1200 | `fastvit_ma36-c1200` | [configs/c1200/fastvit_ma36-c1200/classify.yaml](configs/c1200/fastvit_ma36-c1200/classify.yaml) | `./assets/fastvit_ma36/fastvit_ma36_npu.onnx` | 是 | 图像 `./work/model/FASTVIT_QAT/calib256` |
-| A1000 | `fastvit_s12-a1000` | [configs/a1000/fastvit_s12-a1000/classify.yaml](configs/a1000/fastvit_s12-a1000/classify.yaml) | `./assets/fastvit_s12/fastvit_s12_npu.onnx` | 是 | 图像 `./work/model/FASTVIT_QAT/calib256` |
-| C1200 | `fastvit_s12-c1200` | [configs/c1200/fastvit_s12-c1200/classify.yaml](configs/c1200/fastvit_s12-c1200/classify.yaml) | `./assets/fastvit_s12/fastvit_s12_npu.onnx` | 是 | 图像 `./work/model/FASTVIT_QAT/calib256` |
-| A1000 | `fastvit_sa12-a1000` | [configs/a1000/fastvit_sa12-a1000/classify.yaml](configs/a1000/fastvit_sa12-a1000/classify.yaml) | `./assets/fastvit_sa12/fastvit_sa12_npu.onnx` | 是 | 图像 `./work/model/FASTVIT_QAT/calib256` |
-| C1200 | `fastvit_sa12-c1200` | [configs/c1200/fastvit_sa12-c1200/classify.yaml](configs/c1200/fastvit_sa12-c1200/classify.yaml) | `./assets/fastvit_sa12/fastvit_sa12_npu.onnx` | 是 | 图像 `./work/model/FASTVIT_QAT/calib256` |
-| A1000 | `fastvit_sa24-a1000` | [configs/a1000/fastvit_sa24-a1000/classify.yaml](configs/a1000/fastvit_sa24-a1000/classify.yaml) | `./assets/fastvit_sa24/fastvit_sa24_npu.onnx` | 是 | 图像 `./work/model/FASTVIT_QAT/calib256` |
-| C1200 | `fastvit_sa24-c1200` | [configs/c1200/fastvit_sa24-c1200/classify.yaml](configs/c1200/fastvit_sa24-c1200/classify.yaml) | `./assets/fastvit_sa24/fastvit_sa24_npu.onnx` | 是 | 图像 `./work/model/FASTVIT_QAT/calib256` |
-| A1000 | `fastvit_sa36-a1000` | [configs/a1000/fastvit_sa36-a1000/classify.yaml](configs/a1000/fastvit_sa36-a1000/classify.yaml) | `./assets/fastvit_sa36/fastvit_sa36_npu.onnx` | 是 | 图像 `./work/model/FASTVIT_QAT/calib256` |
-| C1200 | `fastvit_sa36-c1200` | [configs/c1200/fastvit_sa36-c1200/classify.yaml](configs/c1200/fastvit_sa36-c1200/classify.yaml) | `./assets/fastvit_sa36/fastvit_sa36_npu.onnx` | 是 | 图像 `./work/model/FASTVIT_QAT/calib256` |
-| A1000 | `fastvit_t12-a1000` | [configs/a1000/fastvit_t12-a1000/classify.yaml](configs/a1000/fastvit_t12-a1000/classify.yaml) | `./assets/fastvit_t12/fastvit_t12_npu.onnx` | 是 | 图像 `./work/model/FASTVIT_QAT/calib256` |
-| C1200 | `fastvit_t12-c1200` | [configs/c1200/fastvit_t12-c1200/classify.yaml](configs/c1200/fastvit_t12-c1200/classify.yaml) | `./assets/fastvit_t12/fastvit_t12_npu.onnx` | 是 | 图像 `./work/model/FASTVIT_QAT/calib256` |
-| A1000 | `fastvit_t8-a1000` | [configs/a1000/fastvit_t8-a1000/classify.yaml](configs/a1000/fastvit_t8-a1000/classify.yaml) | `./assets/fastvit_t8/fastvit_t8_npu.onnx` | 是 | 图像 `./work/model/FASTVIT_QAT/calib256` |
-| C1200 | `fastvit_t8-c1200` | [configs/c1200/fastvit_t8-c1200/classify.yaml](configs/c1200/fastvit_t8-c1200/classify.yaml) | `./assets/fastvit_t8/fastvit_t8_npu.onnx` | 是 | 图像 `./work/model/FASTVIT_QAT/calib256` |
+| NX-3000-D08-M | `fastvit_ma36-a1000` | [configs/a1000/fastvit_ma36-a1000/classify.yaml](configs/a1000/fastvit_ma36-a1000/classify.yaml) | `./assets/fastvit_ma36/fastvit_ma36_npu.onnx` | 是 | 图像 `./work/model/FASTVIT_QAT/calib256` |
+| NX-5000-D16-M | `fastvit_ma36-c1200` | [configs/c1200/fastvit_ma36-c1200/classify.yaml](configs/c1200/fastvit_ma36-c1200/classify.yaml) | `./assets/fastvit_ma36/fastvit_ma36_npu.onnx` | 是 | 图像 `./work/model/FASTVIT_QAT/calib256` |
+| NX-3000-D08-M | `fastvit_s12-a1000` | [configs/a1000/fastvit_s12-a1000/classify.yaml](configs/a1000/fastvit_s12-a1000/classify.yaml) | `./assets/fastvit_s12/fastvit_s12_npu.onnx` | 是 | 图像 `./work/model/FASTVIT_QAT/calib256` |
+| NX-5000-D16-M | `fastvit_s12-c1200` | [configs/c1200/fastvit_s12-c1200/classify.yaml](configs/c1200/fastvit_s12-c1200/classify.yaml) | `./assets/fastvit_s12/fastvit_s12_npu.onnx` | 是 | 图像 `./work/model/FASTVIT_QAT/calib256` |
+| NX-3000-D08-M | `fastvit_sa12-a1000` | [configs/a1000/fastvit_sa12-a1000/classify.yaml](configs/a1000/fastvit_sa12-a1000/classify.yaml) | `./assets/fastvit_sa12/fastvit_sa12_npu.onnx` | 是 | 图像 `./work/model/FASTVIT_QAT/calib256` |
+| NX-5000-D16-M | `fastvit_sa12-c1200` | [configs/c1200/fastvit_sa12-c1200/classify.yaml](configs/c1200/fastvit_sa12-c1200/classify.yaml) | `./assets/fastvit_sa12/fastvit_sa12_npu.onnx` | 是 | 图像 `./work/model/FASTVIT_QAT/calib256` |
+| NX-3000-D08-M | `fastvit_sa24-a1000` | [configs/a1000/fastvit_sa24-a1000/classify.yaml](configs/a1000/fastvit_sa24-a1000/classify.yaml) | `./assets/fastvit_sa24/fastvit_sa24_npu.onnx` | 是 | 图像 `./work/model/FASTVIT_QAT/calib256` |
+| NX-5000-D16-M | `fastvit_sa24-c1200` | [configs/c1200/fastvit_sa24-c1200/classify.yaml](configs/c1200/fastvit_sa24-c1200/classify.yaml) | `./assets/fastvit_sa24/fastvit_sa24_npu.onnx` | 是 | 图像 `./work/model/FASTVIT_QAT/calib256` |
+| NX-3000-D08-M | `fastvit_sa36-a1000` | [configs/a1000/fastvit_sa36-a1000/classify.yaml](configs/a1000/fastvit_sa36-a1000/classify.yaml) | `./assets/fastvit_sa36/fastvit_sa36_npu.onnx` | 是 | 图像 `./work/model/FASTVIT_QAT/calib256` |
+| NX-5000-D16-M | `fastvit_sa36-c1200` | [configs/c1200/fastvit_sa36-c1200/classify.yaml](configs/c1200/fastvit_sa36-c1200/classify.yaml) | `./assets/fastvit_sa36/fastvit_sa36_npu.onnx` | 是 | 图像 `./work/model/FASTVIT_QAT/calib256` |
+| NX-3000-D08-M | `fastvit_t12-a1000` | [configs/a1000/fastvit_t12-a1000/classify.yaml](configs/a1000/fastvit_t12-a1000/classify.yaml) | `./assets/fastvit_t12/fastvit_t12_npu.onnx` | 是 | 图像 `./work/model/FASTVIT_QAT/calib256` |
+| NX-5000-D16-M | `fastvit_t12-c1200` | [configs/c1200/fastvit_t12-c1200/classify.yaml](configs/c1200/fastvit_t12-c1200/classify.yaml) | `./assets/fastvit_t12/fastvit_t12_npu.onnx` | 是 | 图像 `./work/model/FASTVIT_QAT/calib256` |
+| NX-3000-D08-M | `fastvit_t8-a1000` | [configs/a1000/fastvit_t8-a1000/classify.yaml](configs/a1000/fastvit_t8-a1000/classify.yaml) | `./assets/fastvit_t8/fastvit_t8_npu.onnx` | 是 | 图像 `./work/model/FASTVIT_QAT/calib256` |
+| NX-5000-D16-M | `fastvit_t8-c1200` | [configs/c1200/fastvit_t8-c1200/classify.yaml](configs/c1200/fastvit_t8-c1200/classify.yaml) | `./assets/fastvit_t8/fastvit_t8_npu.onnx` | 是 | 图像 `./work/model/FASTVIT_QAT/calib256` |
 
 ## 输入格式
 

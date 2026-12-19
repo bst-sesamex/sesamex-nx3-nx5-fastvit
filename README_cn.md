@@ -2,9 +2,9 @@
 
 # FastViT
 
-适用平台为 NX-3（Kalos 开发板，A1000 芯片）和 NX-5（Aura 开发板，C1200 芯片）。
+适用平台为 **NX-3000-D08-M** 和 **NX-5000-D16-M**。
 
-FastViT ImageNet-1k 图像分类（T8 / T12 / S12 / SA12 / SA24 / SA36 / MA36）。模型由 BSTNNX 8.3.1 为黑芝麻 NX-3（A1000）与 NX-5（C1200）编译；本仓库提供编译后的模型包、Python 与 C++ 示例、转换配置和测试报告。
+FastViT ImageNet-1k 图像分类（T8 / T12 / S12 / SA12 / SA24 / SA36 / MA36）。模型由 BSTNNX 8.3.1 为这两个平台编译。本仓库提供编译后的模型包、Python 与 C++ 示例、转换配置和测试报告。
 
 ## 概述
 
@@ -26,7 +26,7 @@ FastViT ImageNet-1k 图像分类（T8 / T12 / S12 / SA12 / SA24 / SA36 / MA36）
 
 ## 支持的模型
 
-| 模型 | 任务 | 输入 | 段数 | NX-3（A1000）折算 FPS | NX-5（C1200）折算 FPS |
+| 模型 | 任务 | 输入 | 段数 | NX-3000-D08-M (FPS) | NX-5000-D16-M (FPS) |
 |-|-|-|-:|-:|-:|
 | `fastvit_ma36` | 图像分类 | 1x3x256x256 | 1 | [33.27](benchmarks/a1000/fastvit_ma36-a1000/classify.md) | [52.95](benchmarks/c1200/fastvit_ma36-c1200/classify.md) |
 | `fastvit_s12` | 图像分类 | 1x3x256x256 | 1 | [96.35](benchmarks/a1000/fastvit_s12-a1000/classify.md) | [183.95](benchmarks/c1200/fastvit_s12-c1200/classify.md) |
@@ -40,22 +40,22 @@ FastViT ImageNet-1k 图像分类（T8 / T12 / S12 / SA12 / SA24 / SA36 / MA36）
 
 ## 模型包
 
-| 芯片 | 模型 | 包目录（按执行顺序） | 大小 | 编译配置 | 测试报告 |
+| 平台 | 模型 | 包目录（按执行顺序） | 大小 | 编译配置 | 测试报告 |
 |-|-|-|-:|-|-|
-| A1000 | `fastvit_ma36` | `fastvit_ma36-a1000` | 55.7 MiB | [1](conversion/configs/a1000/fastvit_ma36-a1000/classify.yaml) | [1](benchmarks/a1000/fastvit_ma36-a1000/classify.md) |
-| C1200 | `fastvit_ma36` | `fastvit_ma36-c1200` | 57.7 MiB | [1](conversion/configs/c1200/fastvit_ma36-c1200/classify.yaml) | [1](benchmarks/c1200/fastvit_ma36-c1200/classify.md) |
-| A1000 | `fastvit_s12` | `fastvit_s12-a1000` | 15.1 MiB | [1](conversion/configs/a1000/fastvit_s12-a1000/classify.yaml) | [1](benchmarks/a1000/fastvit_s12-a1000/classify.md) |
-| C1200 | `fastvit_s12` | `fastvit_s12-c1200` | 17.1 MiB | [1](conversion/configs/c1200/fastvit_s12-c1200/classify.yaml) | [1](benchmarks/c1200/fastvit_s12-c1200/classify.md) |
-| A1000 | `fastvit_sa12` | `fastvit_sa12-a1000` | 17.5 MiB | [1](conversion/configs/a1000/fastvit_sa12-a1000/classify.yaml) | [1](benchmarks/a1000/fastvit_sa12-a1000/classify.md) |
-| C1200 | `fastvit_sa12` | `fastvit_sa12-c1200` | 19.5 MiB | [1](conversion/configs/c1200/fastvit_sa12-c1200/classify.yaml) | [1](benchmarks/c1200/fastvit_sa12-c1200/classify.md) |
-| A1000 | `fastvit_sa24` | `fastvit_sa24-a1000` | 29.7 MiB | [1](conversion/configs/a1000/fastvit_sa24-a1000/classify.yaml) | [1](benchmarks/a1000/fastvit_sa24-a1000/classify.md) |
-| C1200 | `fastvit_sa24` | `fastvit_sa24-c1200` | 31.7 MiB | [1](conversion/configs/c1200/fastvit_sa24-c1200/classify.yaml) | [1](benchmarks/c1200/fastvit_sa24-c1200/classify.md) |
-| A1000 | `fastvit_sa36` | `fastvit_sa36-a1000` | 41.9 MiB | [1](conversion/configs/a1000/fastvit_sa36-a1000/classify.yaml) | [1](benchmarks/a1000/fastvit_sa36-a1000/classify.md) |
-| C1200 | `fastvit_sa36` | `fastvit_sa36-c1200` | 43.9 MiB | [1](conversion/configs/c1200/fastvit_sa36-c1200/classify.yaml) | [1](benchmarks/c1200/fastvit_sa36-c1200/classify.md) |
-| A1000 | `fastvit_t12` | `fastvit_t12-a1000` | 13.2 MiB | [1](conversion/configs/a1000/fastvit_t12-a1000/classify.yaml) | [1](benchmarks/a1000/fastvit_t12-a1000/classify.md) |
-| C1200 | `fastvit_t12` | `fastvit_t12-c1200` | 15.2 MiB | [1](conversion/configs/c1200/fastvit_t12-c1200/classify.yaml) | [1](benchmarks/c1200/fastvit_t12-c1200/classify.md) |
-| A1000 | `fastvit_t8` | `fastvit_t8-a1000` | 8.5 MiB | [1](conversion/configs/a1000/fastvit_t8-a1000/classify.yaml) | [1](benchmarks/a1000/fastvit_t8-a1000/classify.md) |
-| C1200 | `fastvit_t8` | `fastvit_t8-c1200` | 10.5 MiB | [1](conversion/configs/c1200/fastvit_t8-c1200/classify.yaml) | [1](benchmarks/c1200/fastvit_t8-c1200/classify.md) |
+| NX-3000-D08-M | `fastvit_ma36` | `fastvit_ma36-a1000` | 55.7 MiB | [1](conversion/configs/a1000/fastvit_ma36-a1000/classify.yaml) | [1](benchmarks/a1000/fastvit_ma36-a1000/classify.md) |
+| NX-5000-D16-M | `fastvit_ma36` | `fastvit_ma36-c1200` | 57.7 MiB | [1](conversion/configs/c1200/fastvit_ma36-c1200/classify.yaml) | [1](benchmarks/c1200/fastvit_ma36-c1200/classify.md) |
+| NX-3000-D08-M | `fastvit_s12` | `fastvit_s12-a1000` | 15.1 MiB | [1](conversion/configs/a1000/fastvit_s12-a1000/classify.yaml) | [1](benchmarks/a1000/fastvit_s12-a1000/classify.md) |
+| NX-5000-D16-M | `fastvit_s12` | `fastvit_s12-c1200` | 17.1 MiB | [1](conversion/configs/c1200/fastvit_s12-c1200/classify.yaml) | [1](benchmarks/c1200/fastvit_s12-c1200/classify.md) |
+| NX-3000-D08-M | `fastvit_sa12` | `fastvit_sa12-a1000` | 17.5 MiB | [1](conversion/configs/a1000/fastvit_sa12-a1000/classify.yaml) | [1](benchmarks/a1000/fastvit_sa12-a1000/classify.md) |
+| NX-5000-D16-M | `fastvit_sa12` | `fastvit_sa12-c1200` | 19.5 MiB | [1](conversion/configs/c1200/fastvit_sa12-c1200/classify.yaml) | [1](benchmarks/c1200/fastvit_sa12-c1200/classify.md) |
+| NX-3000-D08-M | `fastvit_sa24` | `fastvit_sa24-a1000` | 29.7 MiB | [1](conversion/configs/a1000/fastvit_sa24-a1000/classify.yaml) | [1](benchmarks/a1000/fastvit_sa24-a1000/classify.md) |
+| NX-5000-D16-M | `fastvit_sa24` | `fastvit_sa24-c1200` | 31.7 MiB | [1](conversion/configs/c1200/fastvit_sa24-c1200/classify.yaml) | [1](benchmarks/c1200/fastvit_sa24-c1200/classify.md) |
+| NX-3000-D08-M | `fastvit_sa36` | `fastvit_sa36-a1000` | 41.9 MiB | [1](conversion/configs/a1000/fastvit_sa36-a1000/classify.yaml) | [1](benchmarks/a1000/fastvit_sa36-a1000/classify.md) |
+| NX-5000-D16-M | `fastvit_sa36` | `fastvit_sa36-c1200` | 43.9 MiB | [1](conversion/configs/c1200/fastvit_sa36-c1200/classify.yaml) | [1](benchmarks/c1200/fastvit_sa36-c1200/classify.md) |
+| NX-3000-D08-M | `fastvit_t12` | `fastvit_t12-a1000` | 13.2 MiB | [1](conversion/configs/a1000/fastvit_t12-a1000/classify.yaml) | [1](benchmarks/a1000/fastvit_t12-a1000/classify.md) |
+| NX-5000-D16-M | `fastvit_t12` | `fastvit_t12-c1200` | 15.2 MiB | [1](conversion/configs/c1200/fastvit_t12-c1200/classify.yaml) | [1](benchmarks/c1200/fastvit_t12-c1200/classify.md) |
+| NX-3000-D08-M | `fastvit_t8` | `fastvit_t8-a1000` | 8.5 MiB | [1](conversion/configs/a1000/fastvit_t8-a1000/classify.yaml) | [1](benchmarks/a1000/fastvit_t8-a1000/classify.md) |
+| NX-5000-D16-M | `fastvit_t8` | `fastvit_t8-c1200` | 10.5 MiB | [1](conversion/configs/c1200/fastvit_t8-c1200/classify.yaml) | [1](benchmarks/c1200/fastvit_t8-c1200/classify.md) |
 
 模型包在本仓库 `model/<芯片>/<包目录>/` 下，克隆后可直接在板端使用。执行 `sh tools/verify.sh --chip <芯片> <模型>` 按 `manifest.yaml` 校验每个文件的 SHA256。
 
@@ -87,7 +87,7 @@ sh tools/install_pybsnn.sh "$PYBSNN_WHEEL"
 ```
 
 ```bash
-# 板端，在仓库根目录执行（在 A1000 平台上使用 --chip a1000）
+# 板端，在仓库根目录执行（在 NX-3000-D08-M 平台上使用 --chip a1000）
 python3 tools/zoo.py list
 sh tools/verify.sh --chip c1200 fastvit_ma36
 sh tools/run.sh fastvit_ma36 --chip c1200
